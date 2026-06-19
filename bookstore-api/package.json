@@ -1,0 +1,28 @@
+{
+  "name": "bookstore-management-api",
+  "version": "1.0.0",
+  "description": "Online Bookstore Management RESTful API using Node.js, Express, and MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "bookstore",
+    "api",
+    "nodejs",
+    "express",
+    "mongodb"
+  ],
+  "author": "Malik",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongodb": "^7.3.0",
+    "mongoose": "^8.4.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.3"
+  }
+}

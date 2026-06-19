@@ -1,0 +1,255 @@
+{
+  "info": {
+    "name": "Online Bookstore Management API",
+    "_postman_id": "bookstore-api-collection",
+    "description": "Complete Postman collection for CS 224 Assignment No. 02 – Online Bookstore Management API built with Node.js, Express, and MongoDB.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "bookId",
+      "value": "REPLACE_WITH_ACTUAL_ID",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Welcome",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        },
+        "description": "Root endpoint – shows all available API routes."
+      }
+    },
+    {
+      "name": "1. Get All Books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"]
+        },
+        "description": "Returns all books in the database."
+      }
+    },
+    {
+      "name": "2. Get All Books (with Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books?page=1&limit=5",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"],
+          "query": [
+            { "key": "page",  "value": "1" },
+            { "key": "limit", "value": "5" }
+          ]
+        },
+        "description": "Returns books with pagination. page=1, limit=5 means first 5 books."
+      }
+    },
+    {
+      "name": "3. Search Books by Author",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books?author=orwell",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"],
+          "query": [
+            { "key": "author", "value": "orwell" }
+          ]
+        },
+        "description": "Search books by author name (case-insensitive partial match)."
+      }
+    },
+    {
+      "name": "4. Search Books by Genre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books?genre=fiction",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"],
+          "query": [
+            { "key": "genre", "value": "fiction" }
+          ]
+        },
+        "description": "Search books by genre (case-insensitive partial match)."
+      }
+    },
+    {
+      "name": "5. Search Books by Author + Genre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books?author=orwell&genre=dystopian",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"],
+          "query": [
+            { "key": "author", "value": "orwell" },
+            { "key": "genre",  "value": "dystopian" }
+          ]
+        },
+        "description": "Search books by both author and genre simultaneously."
+      }
+    },
+    {
+      "name": "6. Get Single Book by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books/{{bookId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "{{bookId}}"]
+        },
+        "description": "Returns a single book matching the given MongoDB ObjectId."
+      }
+    },
+    {
+      "name": "7. Get Book – Invalid ID (400 test)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books/invalid-id-format",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "invalid-id-format"]
+        },
+        "description": "Should return 400 Bad Request for an invalid ObjectId format."
+      }
+    },
+    {
+      "name": "8. Add New Book (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"1984\",\n  \"author\": \"George Orwell\",\n  \"genre\": \"Dystopian Fiction\",\n  \"price\": 12.99,\n  \"publishedDate\": \"1949-06-08\",\n  \"inStock\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/books",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"]
+        },
+        "description": "Creates a new book. Returns 201 on success."
+      }
+    },
+    {
+      "name": "9. Add Book – Missing Required Fields (400 test)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Incomplete Book\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/books",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"]
+        },
+        "description": "Should return 400 Bad Request since author and price are missing."
+      }
+    },
+    {
+      "name": "10. Update Book (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 9.99,\n  \"inStock\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/books/{{bookId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "{{bookId}}"]
+        },
+        "description": "Updates a book by ID. Only include the fields you want to change."
+      }
+    },
+    {
+      "name": "11. Update Book – Not Found (404 test)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 5.00\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/books/000000000000000000000000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "000000000000000000000000"]
+        },
+        "description": "Should return 404 Not Found for a valid but non-existent ID."
+      }
+    },
+    {
+      "name": "12. Delete Book (200)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books/{{bookId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "{{bookId}}"]
+        },
+        "description": "Deletes a book by ID. Returns 200 with the deleted document."
+      }
+    },
+    {
+      "name": "13. Delete Book – Not Found (404 test)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books/000000000000000000000000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "000000000000000000000000"]
+        },
+        "description": "Should return 404 Not Found for a non-existent ID."
+      }
+    },
+    {
+      "name": "14. Invalid Route (404 test)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/nonexistent",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "nonexistent"]
+        },
+        "description": "Should trigger the global 404 Not Found middleware."
+      }
+    }
+  ]
+}
